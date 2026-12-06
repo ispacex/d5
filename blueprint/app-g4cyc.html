@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The \(D_5\) paper: blueprint: Groups with \(\gamma _4\) cyclic: proofs</title>
+<link rel="next" href="sect0001.html" title="Results of the literature proved in the formalization" />
+<link rel="prev" href="app-gt3.html" title="Gupta–Tahara at  through Tahara’s Theorem6.1" />
+<link rel="up" href="index.html" title="The D5 paper: blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">The \(D_5\) paper: blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sec-question.html"><span class="toc_ref">1</span> <span class="toc_entry">The question</span></a>
+ </li>
+<li class="">
+  <a href="sec-reduction.html"><span class="toc_ref">2</span> <span class="toc_entry">An elementary reduction</span></a>
+ </li>
+<li class="">
+  <a href="sec-lie.html"><span class="toc_ref">3</span> <span class="toc_entry">The Lie-ring proof and where it does not transfer</span></a>
+ </li>
+<li class="">
+  <a href="sec-lean.html"><span class="toc_ref">4</span> <span class="toc_entry">Formalization</span></a>
+ </li>
+<li class="">
+  <a href="sec-computations.html"><span class="toc_ref">5</span> <span class="toc_entry">Computations</span></a>
+ </li>
+<li class="">
+  <a href="sec-three.html"><span class="toc_ref">6</span> <span class="toc_entry">\(3\)-torsion: orders \(3^8\) and \(3^9\), and groups with \(G/\gamma _2\) of exponent \(3\)</span></a>
+ </li>
+<li class="">
+  <a href="sec-open.html"><span class="toc_ref">7</span> <span class="toc_entry">Open questions</span></a>
+ </li>
+<li class="">
+  <a href="app-lie.html"><span class="toc_ref">A</span> <span class="toc_entry">A Lie algebra of type \((3,3,1,1)\)</span></a>
+ </li>
+<li class="">
+  <a href="app-a2.html"><span class="toc_ref">B</span> <span class="toc_entry">The case \(a=2\) of Theorem&#160;<a href="sec-three.html#thm:exp3plus">6.8</a></span></a>
+ </li>
+<li class="">
+  <a href="app-nonterm.html"><span class="toc_ref">C</span> <span class="toc_entry">Proof of Theorem&#160;<a href="sec-three.html#thm:nonterm">6.26</a></span></a>
+ </li>
+<li class="">
+  <a href="app-gt3.html"><span class="toc_ref">D</span> <span class="toc_entry">Gupta–Tahara at \(p=3\) through Tahara’s Theorem&#160;6.1</span></a>
+ </li>
+<li class=" active current">
+  <a href="app-g4cyc.html"><span class="toc_ref">E</span> <span class="toc_entry">Groups with \(\gamma _4\) cyclic: proofs</span></a>
+ </li>
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">Results of the literature proved in the formalization</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref"></span> <span class="toc_entry">Results proved in the formalization, not in the paper</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="app:g4cyc">E Groups with \(\gamma _4\) cyclic: proofs</h1>
+
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:sigma">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.1</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:sigma">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000056"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> For \(g\ne i\) and any \(h\) let \(n_0=\min (d(g),d(i),d(h))\) and \(\sigma _{gih}=[c_{gi},x_h]^{n_0}\). Then <span class="upshape">(1)</span> \(\sigma _{gih}\in \gamma _4\) and \(\sigma _{igh}=-\sigma _{gih}\) <span class="upshape">(</span>additively<span class="upshape">)</span>; <span class="upshape">(2)</span> \([Y_g,x_i,x_h]=\tfrac {d(g)}{n_0}\sigma _{gih}\) and \(\omega (\bar c_{gi},y_h)=\tfrac {d(h)}{n_0}\sigma _{gih}\); <span class="upshape">(3)</span> <span class="upshape">(J)</span> \(\sigma _{abc}+\sigma _{bca}+\sigma _{cab}=0\) for pairwise distinct \(a,b,c\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000056">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:sigma">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:annih">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.2</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:annih">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000057"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(\tau _{hmn}=[Y_h,x_m,x_n]\) and \(K_e\) be as before Theorem&#160;<a href="sec-three.html#thm:g4mu">6.15</a>. Then <span class="upshape">(Kt)</span> \(\sum _hv_h\tau _{hmn}=0\) for \(v\in K_e\), \(e=(3^k,d(m),d(n))\); <span class="upshape">(Ko)</span> \(\sum _hv_h\, \omega (\bar c_{gi},y_h)=0\) for \(v\in K_e\), \(e=(3^k,d(g),d(i))\); and for an admissible family the coefficient vectors \((\mathrm B)_i=(u_{ih}\  (h{\gt}i),\  -u_{hi}q_{hi}\  (h{\lt}i))\), \((\mathrm D_2)_{ij}=(w_{hij}\  (h\le i),\  w'_{ihj}\  (i{\lt}h\le j),\  w''_{ijh}\  (h{\gt}j))\) and \((\mathrm D_1)_i=(w_{hii}\  (h\le i),\  w''_{iih}\  (h{\gt}i))\) lie in \(K_{(3^k,d(i))}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000057">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:annih">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:basechange">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.3</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:basechange">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000058"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(x'_j=\prod _ix_i^{a_{ij}}\) <span class="upshape">(</span>in a fixed order<span class="upshape">)</span> be another basis of uniqueness of \(Q_{ab}\) with the same orders \(d(j)\). Then \(c_{ij}=a_{ij}d(j)/d(i)\in \mathbb {Z}\) and \(y'_j=\sum _ic_{ij}y_i\) exactly in \(L_2\). In particular \(Y'\subseteq Y\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000058">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:basechange">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:block">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.4</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:block">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000059"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> By changes <span class="upshape">(M1)–(M3)</span> an adapted basis can be brought to one in which \(\{ 1,\dots ,s\} \) splits into blocks, singletons \(\{ h\} \) and pairs \(\{ a,n\} \) with \(a\in A\), \(n\in N\), \(d(n)\ge 9d(a)\), such that \(K_9=\bigoplus _PK_9^P\) with \(K_9^{\{ h\} }=m_h\mathbb {Z}\), \(m_h\in \{ 1,3\} \) for \(h\in N\), \(m_h\in \{ 3,9\} \) for \(h\in A\), and \(K_9^{\{ a,n\} }=\langle (3,-1),(0,3)\rangle \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000059">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:block">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:blocks">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">E.5</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#prop:blocks">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000060"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> In the model modulo \(9\), if for every set \(T\) of at most three blocks of Lemma&#160;<a href="app-g4cyc.html#lem:block">E.4</a> the form \(\mathcal R\) vanishes on the model of the type \(d|_{\bigcup T}\) with the restricted \(A\) and \(K_9\), then \(\mathcal R=0\) on \(\Lambda \times \Sigma \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000060">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=prop:blocks">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:sigmadiv">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.6</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:sigmadiv">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000061"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> If the chain has depth \(\le c\), \(1\le c\le k-1\), then every \(\sigma \in \Sigma \) <span class="upshape">(</span>model modulo \(3^k\)<span class="upshape">)</span> is divisible by \(3^{k-c-1}\); in particular, for an elementary chain, by \(3^{k-2}\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000061">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:sigmadiv">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:mixed">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">E.7</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#prop:mixed">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000062"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> Let \(\gamma _4\cong C_{3^k}\), \(k\ge 3\), and let the chain have depth \(\le c\), \(1\le c\le k-1\). Then \(\mathcal R=0\) on the model modulo \(3^k\) if and only if \(\mathcal R\equiv 0\pmod{3^{c+1}}\) on the mixed model of depth \(c\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000062">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=prop:mixed">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:diag">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">E.8</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#prop:diag">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000063"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> If all lattices \(K_{3^j}\), \(1\le j\le k\), are diagonal, \(K_{3^j}=\bigoplus _hm_j(h)\mathbb {Z}\), then on the model modulo \(3^k\) each term of \(\mathcal R\) vanishes separately, for any \(s\), \(d\) and \(A\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000063">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=prop:diag">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:uvflag">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.9</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:uvflag">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000064"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(B=U+V\) be a finite-dimensional vector space, \(W=U\cap V\), and \(G_1\supseteq \dots \supseteq G_n\) subspaces. Then \(B\) is a direct sum of subspaces \(C\) compatible with \(U\), \(V\) and all \(G_j\) <span class="upshape">(</span>i.e. \(U=\bigoplus (U\cap C)\), and likewise for \(V\) and each \(G_j\)<span class="upshape">)</span>, each of one of the forms: <span class="upshape">(w)</span> \(\langle w\rangle \) with \(w\in W\); <span class="upshape">(u)</span> \(\langle u\rangle \) with \(u\in U\setminus V\); <span class="upshape">(v)</span> \(\langle v\rangle \) with \(v\in V\setminus U\); <span class="upshape">(p)</span> \(\langle u,v\rangle \) with \(U\cap C=\langle u\rangle \), \(V\cap C=\langle v\rangle \), and for some \(0\le a{\lt}m\le n\), \(G_j\cap C=C\) for \(j\le a\), \(\langle u+v\rangle \) for \(a{\lt}j\le m\), \(0\) for \(j{\gt}m\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000064">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:uvflag">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:g4poset">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">E.10</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#prop:g4poset">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000065"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> For an elementary chain, the data \((S;c_1,\dots ,c_s;\) \(H_1\supseteq \dots \supseteq H_{t-1})\) with \(S=\mathbb F_3^s/X_t\) form a representation of the poset \(P\sqcup C_{t-1}\), where \(P\) has one point for each pair (value of \(d\), class \(A\) or \(N\)), with multiplicity the number of indices it contains, ordered by \(q\to p\) if \(q\), \(p\) are in the same class and \(d(q)\ge d(p)\), or \(q\in A\), \(p\in N\) and \(d(p)\le 3d(q)\); and \(C_{t-1}\) is a chain of \(t-1\) points incomparable with \(P\). The changes of basis <span class="upshape">(M1)–(M3)</span> together with the changes of basis of \(S\) preserving the flag act as the isomorphisms of such representations. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000065">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=prop:g4poset">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:orbits">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">E.11</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#lem:orbits">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000066"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Fix \(s\), the truncated type \(d\), \(A\sqcup N\) and \(t\), and let \(\mathcal G\) be the group acting on chains \(X_1\supseteq \dots \supseteq X_t\) of subspaces of \(\mathbb F_3^s\) generated by the admissible moves on relation vectors: adding column \(g\) to column \(h\) for an <em>admissible pair</em> \((g,h)\), i.e. \(g\), \(h\) in the same class and \(d(g)\ge d(h)\), or \(g\in A\), \(h\in N\) and \(d(h)\le 3d(g)\), and doubling a column. (Additions from \(N\) to \(A\) are trivial on elementary columns, as \(3z_n=0\) in the socle, and are not used. Truncating \(d\) at \(9\) preserves the relations \(\ge \) and \(\le 3\cdot \) between values \(\ge 3\), so admissibility for the truncated and for the true \(d\) is the same.) If \(Q\) has, in an adapted basis, the data \((d,A)\) and the elementary chain \(X\), then for every \(X'\in \mathcal GX\) there is an adapted basis of \(Q_{ab}\) with the same \(d\) and \(A\sqcup N\) in which the chain of \(Q\) is elementary and equal to \(X'\). Hence, if \(\mathcal R\equiv 0\pmod9\) on the mixed model for one representative of each \(\mathcal G\)-orbit, then \(D_5(Q)=1\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000066">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=lem:orbits">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="remark_thmwrapper theorem-style-plain" id="rem:g4nobound">
+  <div class="remark_thmheading">
+    <span class="remark_thmcaption">
+    Remark
+    </span>
+    <span class="remark_thmlabel">E.12</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#rem:g4nobound">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000067"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="remark_thmcontent">
+  <p> <em>(a) Elementary chains have no normal form with blocks of bounded size.</em> For an elementary chain with \(k=3\), let \(\mathcal B=\{ \pi \in \mathrm{End}(S):\pi H\subseteq H,\  \pi g=gE\text{ for some }E\} \), where \(g\) is the matrix of columns and \(E\) runs over the matrices allowed by the moves. If \(\mathcal B\) is local, then in no adapted basis can the nonzero columns be split into two blocks along which \(K_9\) and \(K_{27}\) are block-diagonal. Up to the moves and \(\mathrm{Aut}(S,H)\), elementary chains are the representations of the poset \(P\sqcup \{ h\} \) of Proposition&#160;<a href="app-g4cyc.html#prop:g4poset">E.10</a> with \(S=\sum _{p\in P}S_p\), and \(\mathcal B\) is their endomorphism algebra. For the \(A\)-values \(3,9,27\) and the \(N\)-values \(243,729,2187\) (with multiplicities), \(P\sqcup \{ h\} \) contains the critical poset \((1,3,3)\), so it is of infinite type&#160;[Kle72],&#160;[DK04, Thm.&#160;1.4], and there are indecomposable representations over \(\mathbb F_3\) of any dimension. An indecomposable \(X\) with \(\dim S{\gt}1\) has \(S=\sum _pS_p\) (otherwise a complement of \(\sum _pS_p\), or a complement of \(H\cap \sum _pS_p\) in \(H\), splits off). So for every \(b\) there is an elementary chain (on a type with \(\mu \ge 2\) and two invariants \(\ge 27\)) with local \(\mathcal B\) and more than \(b\) nonzero columns, all in one block. <em>(b) Non-elementary chains.</em> For non-elementary chains on types without the invariant \(9\), let \(V\) be the \(\mathbb {Z}/9\)-module spanned by the columns, \(W=V[3]\), and \(\mathcal B=\{ \pi \in \mathrm{End}(V):\pi g=gE\} \); again, if \(\mathcal B\) is local, no adapted basis splits the nonzero columns into two blocks. On the type \(3^m27^m81^m729^m\) (\(A\) the indices with \(d\in \{ 3,81\} \), \(s=4m\)) the data \((W;3\langle g_{3}\rangle ,3\langle g_{27}\rangle ,\langle g_{81}\rangle ,\langle g_{729}\rangle )\) form a representation of the four-subspace poset \((1,1,1,1)\); restriction to \(W\) maps \(\mathcal B\) to its endomorphisms with nilpotent kernel, and every representation with \(W\) the sum of the four subspaces arises. Taking \(W=\mathbb F_3^{2m}\) with the subspaces \(\mathbb F_3^m\oplus 0\), \(0\oplus \mathbb F_3^m\), the graph of the identity and the graph of the Jordan block \(J_m(2)\), a regular indecomposable with \(\mathrm{End}=\mathbb F_3[x]/x^m\) (local), we get a configuration in which all \(4m\) nonzero columns lie in one block. Part (a) is also checked by computer on examples (<span class="ttfamily">case469</span>), part (b) for \(m\le 4\) (<span class="ttfamily">case472</span>). </p>
+<p><i class="itshape">A sketch on paper, about the model, not about groups; part (a) is also checked by computer on examples (compute/magnus/case469), part (b) for m ≤ 4 (case472).</i> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000067">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p> See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=rem:g4nobound">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+<div class="theorem_thmwrapper theorem-style-plain" id="thm:g4wild">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">E.13</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="app-g4cyc.html#thm:g4wild">#</a>
+    
+    <a class="icon proof" href="app-g4cyc.html#a0000000068"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> On the types \(3^{2m}27^{2m}81^m243^m2187^{2m}\) there is a fully faithful \(\mathbb F_3\)-linear functor \(\Phi \) from pairs of \(m\times m\) matrices over \(\mathbb F_3\) to \(\mathrm{Conf}^\natural /J\), for an ideal \(J\) with \(J^2=0\), such that \(\Phi (M)\sim \Phi (M')\) if and only if \(M\cong M'\), and \(\Phi (M)\) is indecomposable if and only if \(M\) is. Every additive functor from an \(\mathbb F_3\)-linear category into \(\mathrm{Conf}\) takes only elementary values <span class="upshape">(</span>\(3V=0\)<span class="upshape">)</span>; in particular, none can preserve indecomposability and reflect isomorphism on pairs of matrices over \(\mathbb F_3\). </p>
+<p><i class="itshape">The proof in the paper is a sketch; a statement about the model, not about groups (whether every configuration is realised by a group of class 4 is not known, Remark 6.22).</i> </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000068">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▶</span>
+  </div>
+  <div class="proof_content">
+  <p>See <a href ="https://ispacex.github.io/d5/viewer.html#nameddest=thm:g4wild">the paper</a>. By hand; not formalized. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="app-gt3.html" title="Gupta–Tahara at \(p=3\) through Tahara’s Theorem 6.1"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="The \(D_5\) paper: blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0001.html" title="Results of the literature proved in the formalization"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+<script type="text/javascript" src="js/copy_tex.js"></script>
+</body>
+</html>
