@@ -1076,10 +1076,12 @@
 </li>
   <li><p>\(\gamma _4(Q)\cong C_{3^k}\) for some \(k\ge 3\), \(s\le 3\), and \(Q\) has a chain of depth \(\le 2\); </p>
 </li>
-  <li><p>\(\gamma _4(Q)^{27}=1\), \(Q_{ab}\cong (\mathbb {Z}/d)^s\) with \(27\mid d\), and in some basis of uniqueness either all \(\bar Y_h\) lie in \(3L_2\) or they are linearly independent modulo \(3L_2\) <span class="upshape">(</span>\(A=\varnothing \) or \(A=\{ 1,\dots ,s\} \)<span class="upshape">)</span>; here \(s\) is arbitrary. </p>
+  <li><p>\(\gamma _4(Q)^{27}=1\), \(Q_{ab}\cong (\mathbb {Z}/d)^s\) with \(27\mid d\), and in some basis of uniqueness either all \(\bar Y_h\) lie in \(3L_2\) or they are linearly independent modulo \(3L_2\) <span class="upshape">(</span>\(A=\varnothing \) or \(A=\{ 1,\dots ,s\} \)<span class="upshape">)</span>; here \(s\) is arbitrary; </p>
+</li>
+  <li><p>\(\gamma _4(Q)\cong C_{3^k}\) for some \(k\ge 3\), \(s=3\), and \(Q\) has a chain of depth \(\le 5\); in particular, \(D_5(Q)=1\) whenever \(s\le 3\) and \(\gamma _4(Q)^{729}=1\). </p>
 </li>
 </ol>
-<p><i class="itshape">Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices).</i> </p>
+<p><i class="itshape">Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case469 (the models modulo 27 for s ≤ 4), (2) case474 (modulo 81, s ≤ 3), (3) case474/deep474.py (the mixed model of depth 2), (4) case480 (diagonal lattices), (5) case474/orbp474.py (pairs and their orbits, depths 3–5: run_case474q.sh, run_case474r.sh).</i> </p>
 
   </div>
 </div>
@@ -1165,7 +1167,7 @@
   <li><p>\(s\le 5\). </p>
 </li>
 </ol>
-<p><i class="itshape">Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 by enumeration of the mixed model; s = 5 outside (T1): the 1 324 pairs (d, A) of finite type by a catalogue of 10 794 indecomposables and 387 870 direct sums (fin474.py), the 528 of infinite type by 7 992 920 orbit representatives (orb474.py, Lemma E.11).</i> </p>
+<p><i class="itshape">Computer-assisted, not in Lean (MATH-474). Code: (1) compute/magnus/case474/t474.py, (2) case470, (3) case474: s ≤ 4 by enumeration of the mixed model; s = 5 outside (T1): the 1 324 pairs (d, A) of finite type by a catalogue of 10 794 indecomposables and 387 870 direct sums (fin474.py), the 528 of infinite type by 7 992 920 orbit representatives (orb474.py, Lemma E.13).</i> </p>
 
   </div>
 </div>
@@ -1244,7 +1246,7 @@
         </div>
   </div>
   <div class="remark_thmcontent">
-  <p> For non-elementary chains we have no uniform reduction, and the problem behind it is of a different nature. Already for \(k=3\), elementary chains have no normal form with blocks of bounded size, and for non-elementary chains on types without the invariant \(9\) the configurations \((A,K_3,K_9,K_{27})\) contain, up to a nilpotent ideal, the representations of the poset \((1,1,1,2)\), which is wild by Nazarova&#160;[Naz75]; so their classification contains that of pairs of matrices over \(\mathbb F_3\) (Appendix&#160;E, Remark&#160;<a href="app-g4cyc.html#rem:g4nobound">E.12</a> and Theorem&#160;<a href="app-g4cyc.html#thm:g4wild">E.13</a>). These are statements about the model, not about groups: whether every configuration is realised by a group of class \(4\) is not known. </p>
+  <p> For non-elementary chains we have no uniform reduction, and the problem behind it is of a different nature. Already for \(k=3\), elementary chains have no normal form with blocks of bounded size, and for non-elementary chains on types without the invariant \(9\) the configurations \((A,K_3,K_9,K_{27})\) contain, up to a nilpotent ideal, the representations of the poset \((1,1,1,2)\), which is wild by Nazarova&#160;[Naz75]; so their classification contains that of pairs of matrices over \(\mathbb F_3\) (Appendix&#160;E, Remark&#160;<a href="app-g4cyc.html#rem:g4nobound">E.14</a> and Theorem&#160;<a href="app-g4cyc.html#thm:g4wild">E.15</a>). These are statements about the model, not about groups: whether every configuration is realised by a group of class \(4\) is not known. </p>
 
   </div>
 </div>
